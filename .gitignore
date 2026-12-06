@@ -1,0 +1,12 @@
+# Môi trường ảo - tạo lại từ requirements.txt
+.venv/
+
+# File Python tự sinh
+__pycache__/
+*.pyc
+
+# Bí mật (API key) - dùng từ Chặng 3
+.env
+
+# Cài đặt riêng của VS Code
+.vscode/
