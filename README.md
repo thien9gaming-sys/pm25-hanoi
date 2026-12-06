@@ -19,4 +19,4 @@ python src/bao_cao.py
 
 ## Tác giả
 
-<tên bạn> — bắt đầu tháng 11/2026.
+<Nguyễn Lân Thiện> — bắt đầu tháng 11/2026.
