@@ -17,10 +17,10 @@ Tạo bằng NumPy, `np.random.default_rng(2025)`, để mọi người chạy r
 | `do_am` | Độ ẩm trung bình ngày | % | 58 → 98 |
 | `mua` | Lượng mưa trong ngày (0 = không mưa) | mm | 0 → 33,9 |
 
-Đọc bằng NumPy (notebook trong `buoi_XX/`):
+Đọc bằng NumPy (notebook trong `luyen-tap/buoi_XX/`, nên phải lên 2 cấp `../../`):
 
 ```python
-pm = np.loadtxt("../data/mau/pm25_2025_ngay.csv", delimiter=",", skiprows=1, usecols=1)
+pm = np.loadtxt("../../data/mau/pm25_2025_ngay.csv", delimiter=",", skiprows=1, usecols=1)
 ```
 
 Cột số: `ngay` 0, `pm25` 1, `gio` 2, `nhiet_do` 3, `do_am` 4, `mua` 5. Cột `ngay` đọc bằng `dtype=str`.
@@ -30,7 +30,7 @@ Cột số: `ngay` 0, `pm25` 1, `gio` 2, `nhiet_do` 3, `do_am` 4, `mua` 5. Cột
 Cột `ngay`, rồi `h00` … `h23`: PM2.5 trung bình từng giờ (µg/m³). Đọc thành bảng `(365, 24)`:
 
 ```python
-A = np.loadtxt("../data/mau/pm25_2025_gio.csv", delimiter=",", skiprows=1, usecols=range(1, 25))
+A = np.loadtxt("../../data/mau/pm25_2025_gio.csv", delimiter=",", skiprows=1, usecols=range(1, 25))
 ```
 
 ## Vài con số để tự kiểm tra
@@ -43,3 +43,8 @@ A = np.loadtxt("../data/mau/pm25_2025_gio.csv", delimiter=",", skiprows=1, useco
 | r(gió, PM2.5) | −0,4771 |
 
 Ngưỡng dùng trong bài: QCVN 05:2023/BTNMT trung bình 24 giờ 50 µg/m³; khuyến nghị WHO 2021 trung bình 24 giờ 15 µg/m³.
+
+## File nhỏ của Chặng 1
+
+- `pm25_mau.csv`: vài ngày PM2.5 theo quận (chép từ Buổi 7).
+- `pm25_hong.csv`: file cố ý có dòng hỏng, để tập đọc an toàn (chép từ Buổi 8). `src/bao_cao.py` đọc file này.

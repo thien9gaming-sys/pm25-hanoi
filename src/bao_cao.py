@@ -7,7 +7,7 @@ from pm25_tienich import doc_pm25, tom_tat, NGUONG_VN
 
 
 thu_muc = Path(__file__).parent 
-file_vao = thu_muc.parent / "buoi_08/pm25_hong.csv"
+file_vao = thu_muc.parent / "data/mau/pm25_hong.csv"
 
 du_lieu = {}
 with open(file_vao, encoding="utf-8") as f:

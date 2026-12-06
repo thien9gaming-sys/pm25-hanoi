@@ -10,3 +10,6 @@ __pycache__/
 
 # Cài đặt riêng của VS Code
 .vscode/
+
+# Bài tập từng buổi - chỉ để trên máy, không lên GitHub
+luyen-tap/

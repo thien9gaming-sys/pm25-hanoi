@@ -4,7 +4,7 @@ Dự án nghiên cứu của <tên bạn>, học sinh lớp 9: dự đoán nồn
 
 ## Hiện có gì
 
-- `buoi_01/` … `buoi_14/` — bài tập Python theo từng buổi (Chặng 1)
+- `data/mau/` — dữ liệu mẫu (mô phỏng, không phải số đo thật)
 - `src/pm25_tienich.py` — các hàm dùng chung (trung bình, mức AQI, đọc số an toàn)
 - `src/bao_cao.py` — đọc file CSV và in tóm tắt theo quận
 
