@@ -1,6 +1,6 @@
 # Dự báo PM2.5 Hà Nội
 
-Dự án nghiên cứu của <tên bạn>, học sinh lớp 9: dự đoán nồng độ bụi mịn PM2.5 ở Hà Nội từ dữ liệu thời tiết.
+Dự án nghiên cứu của Nguyễn Lân Thiện: dự đoán nồng độ bụi mịn PM2.5 ở Hà Nội từ dữ liệu thời tiết.
 
 ## Hiện có gì
 
