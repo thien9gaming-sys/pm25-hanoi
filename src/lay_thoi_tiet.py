@@ -29,4 +29,28 @@ def lay_du_lieu():
     else:
         return phan_hoi.json()
 
-print(lay_du_lieu()["daily"]["time"])
+
+def tao_danh_sach(du_lieu):
+    danh_sach = []
+    daily = du_lieu['daily']
+    if du_lieu is None: return None
+    for i in range(SO_NGAY):
+        time = daily['time'][i]
+        nhiet_do_cao = daily['temperature_2m_max'][i]
+        nhiet_do_thap = daily['temperature_2m_min'][i]
+        mua = daily['precipitation_sum'][i]
+        gio = daily['wind_speed_10m_max'][i]
+        if None in (nhiet_do_cao, nhiet_do_thap, mua, gio):
+            print(f"Bỏ ngày thiếu số liệu: {time}")
+            continue
+        ngay = NgayThoiTiet(time, nhiet_do_cao, nhiet_do_thap, mua, gio)
+        danh_sach.append(ngay.dong_csv())
+    return danh_sach
+
+def ghi_csv(danh_sach, duong_dan):
+    with open(duong_dan, "w", encoding="utf-8", newline="") as f:
+        ghi = csv.writer(f)
+        ghi.writerow(['ngay', 'nhiet_cao_c', 'nhiet_thap_c', 'mua_mm', 'gio_max_ms', 'bien_do_c'])
+        for dong in danh_sach:
+            ghi.writerow(dong)
+
