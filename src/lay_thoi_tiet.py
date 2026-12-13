@@ -32,8 +32,8 @@ def lay_du_lieu():
 
 def tao_danh_sach(du_lieu):
     danh_sach = []
-    daily = du_lieu['daily']
     if du_lieu is None: return None
+    daily = du_lieu['daily']
     for i in range(SO_NGAY):
         time = daily['time'][i]
         nhiet_do_cao = daily['temperature_2m_max'][i]
@@ -44,7 +44,7 @@ def tao_danh_sach(du_lieu):
             print(f"Bỏ ngày thiếu số liệu: {time}")
             continue
         ngay = NgayThoiTiet(time, nhiet_do_cao, nhiet_do_thap, mua, gio)
-        danh_sach.append(ngay.dong_csv())
+        danh_sach.append(ngay)
     return danh_sach
 
 def ghi_csv(danh_sach, duong_dan):
@@ -52,5 +52,18 @@ def ghi_csv(danh_sach, duong_dan):
         ghi = csv.writer(f)
         ghi.writerow(['ngay', 'nhiet_cao_c', 'nhiet_thap_c', 'mua_mm', 'gio_max_ms', 'bien_do_c'])
         for dong in danh_sach:
-            ghi.writerow(dong)
+            ghi.writerow(dong.dong_csv())
 
+if __name__ == "__main__":
+    du_lieu = lay_du_lieu()
+    if du_lieu is not None:
+        danh_sach = tao_danh_sach(du_lieu)
+        ghi_csv(danh_sach, FILE_RA)
+        so_ngay_mua = 0
+        nhiet_cao = []
+        for ngay in danh_sach:
+            if ngay.co_mua(): so_ngay_mua += 1
+            nhiet_cao.append(ngay.nhiet_cao)
+        print(f"Đã ghi {len(danh_sach)} ngày vào {FILE_RA}")
+        print(f"Số ngày có mưa: {so_ngay_mua}")
+        print(f"Nhiệt độ cao trung bình: {trung_binh(nhiet_cao)}")
